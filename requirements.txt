@@ -5,3 +5,4 @@ numpy
 opencv-python
 rapidocr-onnxruntime
 onnxruntime
+gunicorn
