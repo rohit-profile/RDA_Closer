@@ -1,0 +1,374 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>RDA Closer | Pest Shields</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header>
+        <img src="/static/logo.png" alt="Pest Shields">
+
+        <div>
+            <h1>RDA Closer</h1>
+            <p>Pest Shields</p>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- 1. UPLOAD SECTION -->
+
+        <form id="uploads" class="card">
+
+            <h2>1. Upload</h2>
+
+            <div class="grid">
+
+                <label class="drop">
+                    <b>ZIP file</b>
+                    <input
+                        type="file"
+                        name="zip"
+                        accept=".zip"
+                        multiple
+                    >
+                </label>
+
+                <label class="drop">
+                    <b>Folder</b>
+                    <input
+                        type="file"
+                        name="folder"
+                        webkitdirectory
+                        multiple
+                    >
+                </label>
+
+                <label class="drop">
+                    <b>Before images</b>
+                    <input
+                        type="file"
+                        name="before"
+                        accept="image/*"
+                        multiple
+                    >
+                </label>
+
+                <label class="drop">
+                    <b>After images</b>
+                    <input
+                        type="file"
+                        name="after"
+                        accept="image/*"
+                        multiple
+                    >
+                </label>
+
+            </div>
+
+        </form>
+
+
+        <!-- 2. REVIEW NUMBERS -->
+
+        <section class="card">
+
+            <h2>2. Review numbers</h2>
+
+            <p id="stats">
+                No photos yet.
+            </p>
+
+            <div class="tools">
+
+                <label class="check">
+                    <input type="checkbox" id="only">
+                    Show only missing / doubtful
+                </label>
+
+                <select id="sort">
+                    <option value="name">Sort: file order</option>
+                    <option value="num">Sort: number</option>
+                </select>
+
+                <button
+                    type="button"
+                    id="recheck"
+                    class="ghost"
+                >
+                    Re-check
+                </button>
+
+                <button
+                    type="button"
+                    id="suggest"
+                    class="ghost"
+                >
+                    Apply suggested numbers
+                </button>
+
+            </div>
+
+            <p class="legend">
+                <b class="g">Green</b> = confident |
+                <b class="o">Orange</b> = doubtful, please check |
+                <b class="r">Red</b> = no number
+            </p>
+
+            <div id="photos"></div>
+
+        </section>
+
+
+        <!-- 3. REPORT DETAILS -->
+
+        <form id="settings" class="card">
+
+            <h2>3. Report details</h2>
+
+            <div class="grid">
+
+                <label>
+                    Service Date
+
+                    <input
+                        type="date"
+                        name="date"
+                        id="serviceDate"
+                        value="{{ today }}"
+                    >
+                </label>
+
+                <label>
+                    Auditor Name
+
+                    <input
+                        type="text"
+                        name="auditor"
+                        value=""
+                        placeholder="Enter auditor name"
+                    >
+                </label>
+
+                <label>
+                    Store Location
+
+                    <input
+                        type="text"
+                        name="location"
+                        value=""
+                        placeholder="Enter store location"
+                    >
+                </label>
+
+                <label>
+                    Cover title
+
+                    <input
+                        type="text"
+                        name="title"
+                        value="Pest Control Gap Closure Service Form"
+                    >
+                </label>
+
+                <label>
+                    Page heading (blank = location)
+
+                    <input
+                        type="text"
+                        name="heading"
+                        value=""
+                    >
+                </label>
+
+                <label>
+                    Rows per page
+
+                    <select name="rows">
+                        <option value="4" selected>4</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                    </select>
+                </label>
+
+                <label>
+                    Slide size
+
+                    <select name="size">
+                        <option value="portrait">
+                            Portrait (like the sample)
+                        </option>
+
+                        <option value="a4">
+                            A4 Portrait
+                        </option>
+
+                        <option value="wide">
+                            Landscape 16:9
+                        </option>
+                    </select>
+                </label>
+
+                <label>
+                    Image fit
+
+                    <select name="fit">
+                        <option value="blur">
+                            Blur background (like the sample)
+                        </option>
+
+                        <option value="white">
+                            Full photo, plain background
+                        </option>
+
+                        <option value="crop">
+                            Crop to fill
+                        </option>
+
+                        <option value="stretch">
+                            Stretch
+                        </option>
+                    </select>
+                </label>
+
+                <label>
+                    Cover page
+
+                    <select name="cover">
+                        <option value="1">On</option>
+                        <option value="0">Off</option>
+                    </select>
+                </label>
+
+                <label>
+                    Number label
+
+                    <select name="label">
+                        <option value="0">
+                            Off (already on the photo)
+                        </option>
+
+                        <option value="1">
+                            On
+                        </option>
+                    </select>
+                </label>
+
+                <label>
+                    Header
+
+                    <input
+                        type="color"
+                        name="hc"
+                        value="#0277a8"
+                    >
+                </label>
+
+                <label>
+                    Heading text
+
+                    <input
+                        type="color"
+                        name="tc"
+                        value="#000000"
+                    >
+                </label>
+
+                <label>
+                    Before
+
+                    <input
+                        type="color"
+                        name="bc"
+                        value="#c62828"
+                    >
+                </label>
+
+                <label>
+                    After
+
+                    <input
+                        type="color"
+                        name="ac"
+                        value="#1e8e3e"
+                    >
+                </label>
+
+                <label>
+                    Logo
+
+                    <input
+                        type="file"
+                        name="logo"
+                        accept="image/*"
+                    >
+                </label>
+
+            </div>
+
+        </form>
+
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="bar">
+
+            <button
+                type="button"
+                id="preview"
+            >
+                Preview
+            </button>
+
+            <button
+                type="button"
+                id="pptx"
+            >
+                Download PPT
+            </button>
+
+            <button
+                type="button"
+                id="pdf"
+                class="gold"
+            >
+                Download PDF
+            </button>
+
+            <button
+                type="button"
+                id="clear"
+                class="ghost"
+            >
+                Clear
+            </button>
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <p id="status" role="status"></p>
+
+
+        <!-- PREVIEW -->
+
+        <div id="pv"></div>
+
+    </main>
+
+    <script src="/static/app.js"></script>
+
+</body>
+</html>

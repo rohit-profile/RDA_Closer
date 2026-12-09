@@ -1,0 +1,7 @@
+flask
+python-pptx
+pillow>=10.1
+numpy
+opencv-python
+rapidocr-onnxruntime
+onnxruntime
